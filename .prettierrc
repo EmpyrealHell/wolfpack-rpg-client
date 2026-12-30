@@ -1,0 +1,6 @@
+{
+  "bracketSpacing": true,
+  "endOfLine": "auto",
+  "trailingComma": "es5",
+  "singleQuote": true
+}
