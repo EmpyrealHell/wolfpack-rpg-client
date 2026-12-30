@@ -40,6 +40,7 @@ export class InventoryWidgetComponent extends AbstractWidgetComponent {
 
   private handleInventory(id: string, subGroups: Map<string, string>[]): void {
     if (id === 'compact') {
+      this.inventory = [];
       for (const sub of subGroups) {
         const newItem = new Item();
         newItem.id = parseInt(sub.get('id') ?? '0');
@@ -67,6 +68,13 @@ export class InventoryWidgetComponent extends AbstractWidgetComponent {
         newItem.itemFind = parseInt(sub.get('itemFind') ?? '0');
         newItem.preventDeath = parseInt(sub.get('preventDeath') ?? '0');
         this.inventory.push(newItem);
+      }
+      if (this.selected) {
+        const selectedIndex = this.selected.index,
+          selectedName = this.selected.name;
+        this.selected = this.inventory.find(
+          item => item.index === selectedIndex && item.name === selectedName
+        );
       }
     }
   }

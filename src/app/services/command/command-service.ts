@@ -142,6 +142,7 @@ export class CommandService {
     }
     for (let i = history.lastLine; i < this.eventSubService.lines.length; i++) {
       const line = this.eventSubService.lines[i];
+      history.lastLine = i + 1;
       this.handleResponseGroup(line, key, messages, history);
     }
     return history;

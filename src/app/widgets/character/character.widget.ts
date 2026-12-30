@@ -51,6 +51,7 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
 
   private handleInventory(id: string, subGroups: Map<string, string>[]): void {
     if (id === 'compact') {
+      this.data.inventory = [];
       for (const sub of subGroups) {
         const newItem = new Item();
         newItem.id = parseInt(sub.get('id') ?? '0');
