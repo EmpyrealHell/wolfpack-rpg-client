@@ -63,6 +63,9 @@
   "overrides": {
     "inquirer": "^14.0.2",
     "less": "^4.9.0",
-    "webpack-dev-server": "^6.0.0"
+    "webpack-dev-server": "^6.4.1",
+    "vite": "^8.4.6",
+    "piscina": "^5.4.0",
+    "cross-spawn": "^7.1.2"
   }
 }
