@@ -67,13 +67,6 @@ export class InventoryWidgetComponent extends AbstractWidgetComponent {
         newItem.preventDeath = parseInt(sub.get('preventDeath') ?? '0');
         this.inventory.push(newItem);
       }
-      if (this.selected) {
-        const selectedIndex = this.selected.index,
-          selectedName = this.selected.name;
-        this.selected = this.inventory.find(
-          (item) => item.index === selectedIndex && item.name === selectedName
-        );
-      }
     }
   }
 
