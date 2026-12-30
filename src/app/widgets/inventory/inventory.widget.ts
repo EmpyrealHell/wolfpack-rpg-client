@@ -12,14 +12,10 @@ import { MatButton } from '@angular/material/button';
  * Widget used to display pet data.
  */
 @Component({
-    selector: 'app-inventory-widget',
-    templateUrl: './inventory.widget.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-        MatCardContent,
-        MatRipple,
-        MatButton,
-    ],
+  selector: 'app-inventory-widget',
+  templateUrl: './inventory.widget.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardContent, MatRipple, MatButton],
 })
 export class InventoryWidgetComponent extends AbstractWidgetComponent {
   dialog = inject(MatDialog);
@@ -31,7 +27,7 @@ export class InventoryWidgetComponent extends AbstractWidgetComponent {
   selected: Item | undefined;
 
   private getItemByName(name: string): Item | undefined {
-    const matches = this.inventory.filter(x => x.name === name);
+    const matches = this.inventory.filter((x) => x.name === name);
     if (matches && matches.length > 0) {
       return matches[0];
     }
@@ -43,6 +39,9 @@ export class InventoryWidgetComponent extends AbstractWidgetComponent {
       for (const sub of subGroups) {
         const newItem = new Item();
         newItem.id = parseInt(sub.get('id') ?? '0');
+        if (this.inventory.find((x) => x.id === newItem.id)) {
+          continue;
+        }
         newItem.index = this.inventory.length + 1;
         newItem.count = parseInt(sub.get('count') ?? '0');
         newItem.max = parseInt(sub.get('max') ?? '0');

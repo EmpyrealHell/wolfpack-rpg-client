@@ -15,16 +15,10 @@ import { MatList, MatListItem } from '@angular/material/list';
  * Widget used to display character data.
  */
 @Component({
-    selector: 'app-character-widget',
-    templateUrl: './character.widget.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-        MatCardContent,
-        MatProgressBar,
-        MatButton,
-        MatList,
-        MatListItem,
-    ],
+  selector: 'app-character-widget',
+  templateUrl: './character.widget.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [MatCardContent, MatProgressBar, MatButton, MatList, MatListItem],
 })
 export class CharacterWidgetComponent extends AbstractWidgetComponent {
   dialog = inject(MatDialog);
@@ -54,6 +48,9 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
       for (const sub of subGroups) {
         const newItem = new Item();
         newItem.id = parseInt(sub.get('id') ?? '0');
+        if (this.data.inventory.find((x) => x.id === newItem.id)) {
+          continue;
+        }
         newItem.index = this.data.inventory.length + 1;
         newItem.count = parseInt(sub.get('count') ?? '0');
         newItem.max = parseInt(sub.get('max') ?? '0');
@@ -400,18 +397,18 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
   }
 
   getSlots(): ItemSlot[] {
-    const allSlots = this.data.inventory.map(x => x.slot);
+    const allSlots = this.data.inventory.map((x) => x.slot);
     return allSlots.filter((x, i) => allSlots.indexOf(x) === i);
   }
 
   getItemsInSlot(slot: ItemSlot): Item[] {
     return this.data.inventory.filter(
-      x => x.slot.id === slot.id && x.isEquipped
+      (x) => x.slot.id === slot.id && x.isEquipped
     );
   }
 
   getItemByName(name: string): Item | undefined {
-    const matches = this.data.inventory.filter(x => x.name === name);
+    const matches = this.data.inventory.filter((x) => x.name === name);
     if (matches && matches.length > 0) {
       return matches[0];
     }
@@ -419,7 +416,7 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
   }
 
   private getEquipped(): Item[] {
-    return this.data.inventory.filter(x => x.isEquipped);
+    return this.data.inventory.filter((x) => x.isEquipped);
   }
 
   private sum(arr: number[]): number {
@@ -427,27 +424,27 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
   }
 
   getSuccessChance(): number {
-    const gear = this.sum(this.getEquipped().map(x => x.successChance));
+    const gear = this.sum(this.getEquipped().map((x) => x.successChance));
     return this.data.class.successChance + gear;
   }
 
   getXpBonus(): number {
-    const gear = this.sum(this.getEquipped().map(x => x.xpBonus));
+    const gear = this.sum(this.getEquipped().map((x) => x.xpBonus));
     return this.data.class.xpBonus + gear;
   }
 
   getCoinBonus(): number {
-    const gear = this.sum(this.getEquipped().map(x => x.coinBonus));
+    const gear = this.sum(this.getEquipped().map((x) => x.coinBonus));
     return this.data.class.coinBonus + gear;
   }
 
   getItemFind(): number {
-    const gear = this.sum(this.getEquipped().map(x => x.itemFind));
+    const gear = this.sum(this.getEquipped().map((x) => x.itemFind));
     return this.data.class.itemFind + gear;
   }
 
   getPreventDeath(): number {
-    const gear = this.sum(this.getEquipped().map(x => x.preventDeath));
+    const gear = this.sum(this.getEquipped().map((x) => x.preventDeath));
     return this.data.class.preventDeath + gear;
   }
 
@@ -470,7 +467,7 @@ export class CharacterWidgetComponent extends AbstractWidgetComponent {
         classes,
       },
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result && result !== '') {
         const charClass = this.clientDataService?.classNames.get(result);
         if (charClass) {

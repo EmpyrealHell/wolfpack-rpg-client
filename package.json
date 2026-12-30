@@ -1,6 +1,6 @@
 {
   "name": "wolfpack-rpg-client",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "license": "GPL-3.0-or-later",
   "scripts": {
     "ng": "ng",
@@ -20,16 +20,16 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.1.2",
-    "@angular/cdk": "^22.1.2",
-    "@angular/common": "^22.1.2",
-    "@angular/compiler": "^22.1.2",
-    "@angular/core": "^22.1.2",
-    "@angular/forms": "^22.1.2",
-    "@angular/material": "^22.1.2",
-    "@angular/platform-browser": "^22.1.2",
-    "@angular/platform-browser-dynamic": "^22.1.2",
-    "@angular/router": "^22.1.2",
+    "@angular/animations": "^22.3.4",
+    "@angular/cdk": "^22.3.6",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/material": "^22.3.6",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/router": "^22.3.4",
     "angular-cli-ghpages": "^3.1.0",
     "rxjs": "~6.6.3",
     "tmi.js": "^1.8.5",
@@ -37,10 +37,10 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.1.4",
-    "@angular/cli": "^22.1.4",
-    "@angular/compiler-cli": "^22.1.2",
-    "@angular/language-service": "^22.1.2",
+    "@angular-devkit/build-angular": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/language-service": "^22.3.4",
     "@eslint/js": "^10.0.1",
     "@types/jasmine": "^5.1.5",
     "@types/jasminewd2": "^2.0.13",
@@ -63,6 +63,11 @@
   "overrides": {
     "inquirer": "^14.0.2",
     "less": "^4.9.0",
-    "webpack-dev-server": "^6.0.0"
+    "webpack-dev-server": "^6.4.1",
+    "vite": "^8.4.6",
+    "piscina": "^5.4.0",
+    "cross-spawn": "^7.1.2",
+    "http-proxy-middleware": "^4.2.2",
+    "brace-expansion": "^2.0.0"
   }
 }
